@@ -1,0 +1,61 @@
+name: Check Official Parking Updates
+
+on:
+  schedule:
+    # Weekly Monday at 10:00 UTC+8 (02:00 UTC)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Check official PDFs and rebuild GeoJSON if changed
+        working-directory: data-collection
+        run: |
+          uv sync --frozen
+          uv run python check_official_updates.py
+
+      - name: Open or update Pull Request when data changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BRANCH="bot/official-data-update"
+          git checkout -B "$BRANCH"
+          git add data-collection/ web/data/
+          git commit -m "data: update official Taipei/New Taipei parking segments"
+          git push -f origin "$BRANCH"
+
+          BODY_FILE="data-collection/UPDATE_SUMMARY.md"
+          if [ ! -f "$BODY_FILE" ]; then
+            echo "Automated update from official Taipei/New Taipei pages." > "$BODY_FILE"
+          fi
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file "$BODY_FILE"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "data: official Taipei/New Taipei parking data update" \
+              --body-file "$BODY_FILE"
+          fi

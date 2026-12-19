@@ -1,0 +1,45 @@
+{
+  "fetched_at": "2026-12-19T01:26:30.873170+00:00",
+  "sources": {
+    "taipei_holiday_yellow": {
+      "landing_page": "https://bote.gov.taipei/cp.aspx?n=9701958ED38A3052&s=1CEDB4F571AD028A",
+      "link_label": "假日開放黃線停車路段 115.10.06 pdf(253.40 KB)",
+      "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNDU2L3JlbGZpbGUvMTg1NDMvMTIzNDUzL2IyZDIxY2I2LTljMTItNGQxNS04ZWI1LWVlNDczZTJhOWM3My5wZGY%3d&n=5YGH5pel6ZaL5pS%2b6buD57ea5YGc6LuK6Lev5q61IDExNS4xMC4wNi5wZGY%3d&icon=..pdf",
+      "requested_url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNDU2L3JlbGZpbGUvMTg1NDMvMTIzNDUzL2IyZDIxY2I2LTljMTItNGQxNS04ZWI1LWVlNDczZTJhOWM3My5wZGY%3d&n=5YGH5pel6ZaL5pS%2b6buD57ea5YGc6LuK6Lev5q61IDExNS4xMC4wNi5wZGY%3d&icon=..pdf",
+      "bytes": 259483,
+      "sha256": "f1edc0813a1d033454707baac173f1771bf1f7bdcde33ec60d656cb372753503",
+      "last_modified": null,
+      "content_type": "application/pdf",
+      "file": "raw/taipei_holiday_yellow.pdf"
+    },
+    "taipei_extend_shorten": {
+      "url": "https://www-ws.gov.taipei/001/Upload/public/MMO/ENGBOTE/%E7%A6%81%E5%81%9C%E7%B4%85%E9%BB%83%E7%B7%9A%E5%BB%B6%E9%95%B7%EF%BC%88%E6%88%96%E7%B8%AE%E7%9F%AD%EF%BC%89%E7%AE%A1%E5%88%B6%E8%B7%AF%E6%AE%B5%E5%BD%99%E6%95%B4%E8%A1%A8.pdf",
+      "requested_url": "https://www-ws.gov.taipei/001/Upload/public/MMO/ENGBOTE/%E7%A6%81%E5%81%9C%E7%B4%85%E9%BB%83%E7%B7%9A%E5%BB%B6%E9%95%B7%EF%BC%88%E6%88%96%E7%B8%AE%E7%9F%AD%EF%BC%89%E7%AE%A1%E5%88%B6%E8%B7%AF%E6%AE%B5%E5%BD%99%E6%95%B4%E8%A1%A8.pdf",
+      "bytes": 78575,
+      "sha256": "924d0bf28097b16d752f832d3eff93995c3f13c4d236ebf82d832386b13b67c0",
+      "last_modified": "Tue, 27 Oct 2009 05:16:32 GMT",
+      "content_type": "application/pdf",
+      "file": "raw/taipei_extend_shorten.pdf"
+    },
+    "taipei_red_yellow_shp": {
+      "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=48d59dbf-7056-42e2-94b1-41f41169b886",
+      "requested_url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=48d59dbf-7056-42e2-94b1-41f41169b886",
+      "bytes": 11360077,
+      "sha256": "033e39b32b81502f5009fd92348f21e57c60d92bf5df686ba2347197456e758a",
+      "last_modified": null,
+      "content_type": "application/zip;charset=UTF-8",
+      "file": "raw/taipei_red_yellow_shp.zip"
+    },
+    "ntpc_night_red": {
+      "landing_page": "https://www.traffic.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=28dc758349377e0963181974dee499ce&id=ae62173b3896f185",
+      "link_label": "/uploaddowndoc?dis=download&file=download/202601270849000.pdf&filedisplay=%E6%96%B0%E5%8C%97%E5%B8%82%E5%A4%9C%E9%96%93%E9%96%8B%E6%94%BE%E7%B4%85%E7%B7%9A%E5%81%9C%E8%BB%8A%E8%B7%AF%E6%AE%B5%E7%B5%B1%E8%A8%88%E8%A1%A8%281141231%29.pdf&flag=doc",
+      "url": "https://www.traffic.ntpc.gov.tw/uploaddowndoc?dis=download&file=download/202601270849000.pdf&filedisplay=%E6%96%B0%E5%8C%97%E5%B8%82%E5%A4%9C%E9%96%93%E9%96%8B%E6%94%BE%E7%B4%85%E7%B7%9A%E5%81%9C%E8%BB%8A%E8%B7%AF%E6%AE%B5%E7%B5%B1%E8%A8%88%E8%A1%A8%281141231%29.pdf&flag=doc",
+      "requested_url": "https://www.traffic.ntpc.gov.tw/uploaddowndoc?dis=download&file=download/202601270849000.pdf&filedisplay=%E6%96%B0%E5%8C%97%E5%B8%82%E5%A4%9C%E9%96%93%E9%96%8B%E6%94%BE%E7%B4%85%E7%B7%9A%E5%81%9C%E8%BB%8A%E8%B7%AF%E6%AE%B5%E7%B5%B1%E8%A8%88%E8%A1%A8%281141231%29.pdf&flag=doc",
+      "bytes": 415194,
+      "sha256": "19d934a272c774c4a9b2a2da1d901d4b85ce413c910d3328c2f38c5de0117aec",
+      "last_modified": null,
+      "content_type": "application/pdf; charset=utf-8",
+      "file": "raw/ntpc_night_red.pdf"
+    }
+  }
+}

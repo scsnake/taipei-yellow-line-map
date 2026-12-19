@@ -1,0 +1,14 @@
+# Local Python env & caches
+data-collection/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large unused raw GIS files & raw SHP inspection output (contains staff edit names)
+data-collection/raw/taipei_shp/
+data-collection/raw/taipei_red_yellow_shp.zip
+data-collection/processed/inspection_report.json
+
+# Local brainstorm/research scratch docs (keep local only)
+BRAINSTORM.md
+RESEARCH.md

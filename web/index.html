@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>雙北紅黃線停車地圖 (POC)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./style.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-row">
+      <h1>雙北紅黃線停車地圖 <span class="badge-poc">POC</span></h1>
+      <span id="meta-date" class="meta-date">載入中...</span>
+    </div>
+    <div class="disclaimer">
+      ⚠ 本表僅供參考，實際開放與管制範圍仍以現場標誌附牌為準。
+    </div>
+    <div class="layer-toggles" aria-label="圖層切換">
+      <label class="layer-chip chip-yellow">
+        <input type="checkbox" id="layer-taipei-yellow" checked />
+        <span class="swatch sw-yellow"></span>
+        <span>台北假日黃線 <b id="cnt-yellow">(0)</b></span>
+      </label>
+      <label class="layer-chip chip-extend">
+        <input type="checkbox" id="layer-taipei-extend" />
+        <span class="swatch sw-extend"></span>
+        <span>台北延長禁停警示 <b id="cnt-extend">(0)</b></span>
+      </label>
+      <label class="layer-chip chip-ntpc">
+        <input type="checkbox" id="layer-ntpc-red" checked />
+        <span class="swatch sw-ntpc"></span>
+        <span>新北夜間紅線 <b id="cnt-ntpc">(0)</b></span>
+      </label>
+    </div>
+    <div class="time-bar" aria-label="時段動態判定">
+      <select id="time-preset" aria-label="時段模式">
+        <option value="now" selected>⏱ 現在（即時判定）</option>
+        <option value="tonight22">🌙 預覽：平日今晚 22:00</option>
+        <option value="holiday10">☀️ 預覽：假日白天 10:00</option>
+        <option value="weekday14">🏢 預覽：平日下午 14:00</option>
+        <option value="all">🗺 全部亮起（不限時間）</option>
+      </select>
+      <select id="day-override" aria-label="平假日判定">
+        <option value="auto">自動判定假日</option>
+        <option value="holiday">今日視同假日</option>
+        <option value="weekday">今日視同平日</option>
+      </select>
+      <span id="time-badge" class="time-badge">載入時間中…</span>
+    </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="搜尋路名、行政區、門牌或地標…" autocomplete="off" />
+      </div>
+      <select id="district-select" aria-label="選擇行政區">
+        <option value="">全區</option>
+      </select>
+      <select id="confidence-select" aria-label="篩選精準度">
+        <option value="">全部路段</option>
+        <option value="verified">已對齊路段</option>
+        <option value="needs_review">待現場確認</option>
+      </select>
+      <button id="locate-btn" type="button" title="定位附近路段">📍 附近</button>
+      <button id="list-toggle-btn" type="button" title="切換列表">清單</button>
+    </div>
+    <div id="status-bar" class="status-bar">顯示 0 筆路段</div>
+  </header>
+
+  <main class="main-wrap">
+    <div id="map"></div>
+    <aside id="list-panel" class="list-panel hidden" aria-label="路段清單">
+      <div class="list-header">
+        <span id="list-title">路段清單</span>
+        <button id="close-list-btn" type="button">關閉</button>
+      </div>
+      <ul id="segment-list"></ul>
+    </aside>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="./time_rules.js?v=6"></script>
+  <script src="./side_rules.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
+</body>
+</html>
